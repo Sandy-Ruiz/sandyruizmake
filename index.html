@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sandy Ruiz Make · Maquillaje y peinado profesional</title>
+  <meta name="description" content="Maquillaje y peinado para novias, bodas, XV años y eventos. Agenda tu cita en línea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#inicio">Sandy Ruiz <span>Make</span></a>
+    <nav>
+      <a href="#conoceme">Conóceme</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#cursos" id="nav-cursos" hidden>Cursos</a>
+      <a href="#reservar" class="btn-nav">Agendar cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <p class="eyebrow">Maquillaje &amp; Peinado profesional</p>
+      <h1>Sandy Ruiz<br><em>Make</em></h1>
+      <p class="lead">Belleza que se siente tuya. Novias, bodas, XV años y eventos especiales.</p>
+      <a class="btn" href="#reservar">Agendar mi cita</a>
+    </section>
+
+    <section class="section about" id="conoceme">
+      <div class="about-grid">
+        <img class="about-photo" src="img/sandy-conoceme.jpg" width="585" height="966" alt="Sandy Ruiz, maquillista profesional, sosteniendo brochas y una rizadora" loading="lazy">
+        <div class="about-text">
+          <p class="eyebrow">Conóceme</p>
+          <h2>Hola, soy <em>Sandy Ruiz</em></h2>
+          <div class="rule left"></div>
+          <p>Soy maquillista profesional con <strong>7 años de experiencia</strong>, enamorada del arte del maquillaje y el peinado, y educadora de mi academia para formar maquillistas enamoradas de este arte.</p>
+          <p>He trabajado con una gran variedad de clientas: desde novias que buscan un look perfecto para su gran día, hasta modelos para sesiones de fotos y clientas que quieren lucir increíbles en sus eventos sociales.</p>
+          <p>Mi enfoque está basado en resaltar la belleza natural de cada persona, adaptando su estilo a las necesidades y deseos de mis clientas.</p>
+          <a class="btn" href="#reservar">Agendar mi cita</a>
+        </div>
+      </div>
+
+      <div class="about-grid reverse artist">
+        <div class="about-text">
+          <p class="eyebrow">Mi estilo</p>
+          <h2>Soy una artista <em>que…</em></h2>
+          <div class="rule left"></div>
+          <ul class="pillars">
+            <li>Se especializa en tonos neutros, suaves y glam.</li>
+            <li>Proporciona una preparación profunda para el cuidado de la piel y consejos por adelantado.</li>
+            <li>Brinda atención personalizada y videollamada para platicar todas tus dudas y darte consejos previos a tu maquillaje.</li>
+          </ul>
+          <p class="quote">Me encantaría ser tu maquillista.</p>
+        </div>
+        <img class="about-photo" src="img/sandy-artista.jpg" width="572" height="1028" alt="Sandy Ruiz sonriendo y mostrando sus brochas y su rizadora" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <p class="eyebrow">Servicios</p>
+      <h2>Para cada <em>momento</em></h2>
+      <div class="rule"></div>
+      <div id="services-list" class="services-grid" aria-live="polite"><p class="muted">Cargando servicios…</p></div>
+
+      <div class="about-grid includes">
+        <img class="about-photo" src="img/sandy-servicios.jpg" width="572" height="1102" alt="Sandy Ruiz sentada revisando su teléfono" loading="lazy">
+        <div class="about-text">
+          <p class="eyebrow">Qué recibes</p>
+          <h3 class="h3">Mis servicios incluyen…</h3>
+          <div class="rule left"></div>
+          <div class="include-cards">
+            <div class="include"><ul><li>Contrato con las especificaciones de los servicios contratados</li><li>Recibo por cada anticipo</li></ul></div>
+            <div class="include"><ul><li>Videollamada</li><li>1 kit de retoque para la novia</li><li>Prueba de maquillaje</li></ul></div>
+            <div class="include"><ul><li><strong>Cronología personalizada:</strong> planifico los horarios de cada servicio para terminar con el tiempo perfecto.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="portafolio">
+      <p class="eyebrow">Portafolio</p>
+      <h2>Mi <em>trabajo</em></h2>
+      <div class="rule"></div>
+      <div class="chips" role="group" aria-label="Filtrar portafolio">
+        <button type="button" class="chip on" data-filter="all">Todo</button>
+        <button type="button" class="chip" data-filter="novia">Novias</button>
+        <button type="button" class="chip" data-filter="peinado">Peinados</button>
+        <button type="button" class="chip" data-filter="maquillaje">Maquillaje</button>
+      </div>
+      <div class="masonry" id="gallery">
+        <figure class="shot" data-cat="novia"><button type="button" class="shot-btn" data-full="img/novia-risa.jpg" data-alt="Novia riendo con maquillaje luminoso y peinado de ondas laterales" aria-label="Ampliar foto: Novia riendo con maquillaje luminoso y peinado de ondas laterales"><img src="img/novia-risa.jpg" width="799" height="1200" alt="Novia riendo con maquillaje luminoso y peinado de ondas laterales" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="peinado"><button type="button" class="shot-btn" data-full="img/peinado-tiara.jpg" data-alt="Peinado de novia semirecogido con ondas y tiara de cristales" aria-label="Ampliar foto: Peinado de novia semirecogido con ondas y tiara de cristales"><img src="img/peinado-tiara.jpg" width="675" height="1200" alt="Peinado de novia semirecogido con ondas y tiara de cristales" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="maquillaje"><button type="button" class="shot-btn" data-full="img/maquillaje-rubia.jpg" data-alt="Maquillaje de novia con pestañas y labios rosados" aria-label="Ampliar foto: Maquillaje de novia con pestañas y labios rosados"><img src="img/maquillaje-rubia.jpg" width="675" height="1200" alt="Maquillaje de novia con pestañas y labios rosados" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="novia"><button type="button" class="shot-btn" data-full="img/novia-sombrilla.jpg" data-alt="Novia caminando con sombrilla blanca en un jardín con palmeras" aria-label="Ampliar foto: Novia caminando con sombrilla blanca en un jardín con palmeras"><img src="img/novia-sombrilla.jpg" width="808" height="1200" alt="Novia caminando con sombrilla blanca en un jardín con palmeras" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="peinado"><button type="button" class="shot-btn" data-full="img/peinado-flor.jpg" data-alt="Peinado de ondas con accesorio de flores y perlas" aria-label="Ampliar foto: Peinado de ondas con accesorio de flores y perlas"><img src="img/peinado-flor.jpg" width="933" height="1200" alt="Peinado de ondas con accesorio de flores y perlas" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="maquillaje"><button type="button" class="shot-btn" data-full="img/maquillaje-verde.jpg" data-alt="Maquillaje en tonos cálidos con peinado recogido" aria-label="Ampliar foto: Maquillaje en tonos cálidos con peinado recogido"><img src="img/maquillaje-verde.jpg" width="818" height="1200" alt="Maquillaje en tonos cálidos con peinado recogido" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="novia"><button type="button" class="shot-btn" data-full="img/novia-selfie.jpg" data-alt="Sandy tomándose una selfie con una novia lista para su boda" aria-label="Ampliar foto: Sandy tomándose una selfie con una novia lista para su boda"><img src="img/novia-selfie.jpg" width="1200" height="801" alt="Sandy tomándose una selfie con una novia lista para su boda" loading="lazy"></button></figure>
+        <figure class="shot" data-cat="peinado"><button type="button" class="shot-btn" data-full="img/peinado-ondas.jpg" data-alt="Peinado semirecogido con ondas largas" aria-label="Ampliar foto: Peinado semirecogido con ondas largas"><img src="img/peinado-ondas.jpg" width="865" height="1200" alt="Peinado semirecogido con ondas largas" loading="lazy"></button></figure>
+      </div>
+    </section>
+
+    <section class="section" id="opiniones">
+      <p class="eyebrow">Opiniones</p>
+      <h2>Lo que dicen <em>mis clientas</em></h2>
+      <div class="rule"></div>
+      <figure class="award">
+        <img src="img/reconocimiento-bodas-2025.jpg" width="1000" height="767" alt="Reconocimiento Wedding Awards 2025 de Bodas.com.mx para Sandy Ruiz Make Up, cinco estrellas" loading="lazy">
+        <figcaption>Wedding Awards 2025 · Una de las empresas más recomendadas y mejor valoradas por las parejas</figcaption>
+      </figure>
+      <div class="masonry reviews">
+        <figure class="review"><img src="img/resena-1.jpg" width="946" height="361" alt="Reseña de Raquel R. Vázquez: maquilló y peinó para su boda, a su hermana y a su mamá, y el maquillaje duró por horas" loading="lazy"></figure>
+        <figure class="review"><img src="img/resena-2.jpg" width="972" height="613" alt="Reseña de Glaz Ciprian: quedó encantada con su arreglo nupcial en la playa, y destaca la puntualidad de Sandy" loading="lazy"></figure>
+        <figure class="review"><img src="img/resena-3.jpg" width="705" height="1000" alt="Reseña de Angelica Cortes: Sandy y su equipo maquillaron y peinaron a su mamá, damas de honor y a ella; todo duró el día de la boda" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- Se muestra SOLO cuando Sandy activa los cursos desde el panel admin -->
+    <section class="section course" id="cursos" hidden>
+      <p class="eyebrow">Cursos · Cupo limitado</p>
+      <h2 id="course-title">Curso de maquillaje</h2>
+      <div class="rule"></div>
+      <p id="course-desc" class="lead dark"></p>
+      <div class="course-gallery">
+        <img src="img/academia-aerografo.jpg" width="900" height="1200" alt="Sandy enseñando técnica de aerógrafo a una alumna" loading="lazy">
+        <img src="img/academia-clase.jpg" width="900" height="1200" alt="Clase práctica de maquillaje en la academia" loading="lazy">
+        <img src="img/academia-diplomas.jpg" width="675" height="1200" alt="Alumnas de la academia con sus diplomas junto a Sandy" loading="lazy">
+      </div>
+      <form id="course-form" class="card form" novalidate>
+        <div class="field"><label for="c-name">Nombre completo</label><input id="c-name" maxlength="80" autocomplete="name" required></div>
+        <div class="field"><label for="c-phone">Teléfono / WhatsApp</label><input id="c-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></div>
+        <div class="field"><label for="c-email">Correo (opcional)</label><input id="c-email" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="field"><label for="c-msg">¿Algo que quieras contarme? (opcional)</label><textarea id="c-msg" maxlength="500" rows="3"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="c-web">No llenar</label><input id="c-web" tabindex="-1" autocomplete="off"></div>
+        <p id="course-msg" class="msg" role="status"></p>
+        <button class="btn" type="submit">Quiero inscribirme</button>
+      </form>
+    </section>
+
+    <section class="section" id="reservar">
+      <p class="eyebrow">Reservas</p>
+      <h2>Agenda tu <em>cita</em></h2>
+      <div class="rule"></div>
+
+      <div class="booking card">
+        <ol class="steps" id="steps">
+          <li data-step="1" class="on">Servicio</li>
+          <li data-step="2">Fecha</li>
+          <li data-step="3">Hora</li>
+          <li data-step="4">Tus datos</li>
+        </ol>
+
+        <div id="step-1" class="step"><div id="service-picker" class="picker"></div></div>
+
+        <div id="step-2" class="step" hidden>
+          <div class="cal-head">
+            <button type="button" class="icon" id="prev-month" aria-label="Mes anterior">‹</button>
+            <strong id="month-label"></strong>
+            <button type="button" class="icon" id="next-month" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="cal-grid cal-dow" aria-hidden="true">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div id="cal" class="cal-grid"></div>
+          <p class="muted small">Los días en gris no tienen disponibilidad.</p>
+        </div>
+
+        <div id="step-3" class="step" hidden>
+          <p id="slots-title" class="muted"></p>
+          <div id="slots" class="slots"></div>
+        </div>
+
+        <form id="booking-form" class="step form" hidden novalidate>
+          <p id="summary" class="summary"></p>
+          <div class="field"><label for="b-name">Nombre completo</label><input id="b-name" maxlength="80" autocomplete="name" required></div>
+          <div class="field"><label for="b-phone">Teléfono / WhatsApp</label><input id="b-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></div>
+          <div class="field"><label for="b-email">Correo (opcional)</label><input id="b-email" type="email" maxlength="120" autocomplete="email"></div>
+          <div class="field"><label for="b-notes">Detalles (opcional)</label><textarea id="b-notes" maxlength="500" rows="3" placeholder="Lugar del evento, número de personas, inspiración…"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="b-web">No llenar</label><input id="b-web" tabindex="-1" autocomplete="off"></div>
+          <p id="booking-msg" class="msg" role="status"></p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="back-btn">Cambiar horario</button>
+            <button type="submit" class="btn" id="submit-btn">Solicitar cita</button>
+          </div>
+          <p class="muted small">Tu cita queda <b>por confirmar</b>: Sandy revisa tus datos y te confirma por WhatsApp.</p>
+        </form>
+
+        <div id="done" class="step done" hidden>
+          <div class="check">✓</div>
+          <h3>¡Solicitud enviada!</h3>
+          <p id="done-text"></p>
+          <a id="done-wa" class="btn" rel="noopener" target="_blank">Escribirme por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="brand big">Sandy Ruiz <span>Make</span></p>
+    <p class="muted">Maquillaje &amp; Peinado profesional</p>
+    <p><a id="footer-wa" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="small muted">Tus datos solo se usan para coordinar tu cita y no se comparten con terceros.</p>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

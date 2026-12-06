@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Sandy Ruiz Make</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <section id="login" class="login">
+    <form id="login-form" class="card form" novalidate>
+      <p class="brand big">Sandy Ruiz <span>Make</span></p>
+      <p class="muted">Acceso privado</p>
+      <div class="field"><label for="email">Correo</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <p id="login-msg" class="msg" role="status"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <header class="nav">
+      <span class="brand">Panel <span>Sandy</span></span>
+      <nav><a href="index.html">Ver página</a><a href="#" id="logout">Salir</a></nav>
+    </header>
+    <main class="wrap">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="citas">Citas</button>
+        <button class="tab" data-tab="cursos">Cursos</button>
+        <button class="tab" data-tab="horarios">Horarios</button>
+      </div>
+
+      <section id="tab-citas" class="pane">
+        <h2>Por confirmar</h2><div id="pending" class="list"></div>
+        <h2>Próximas confirmadas</h2><div id="confirmed" class="list"></div>
+      </section>
+
+      <section id="tab-cursos" class="pane" hidden>
+        <div class="card form">
+          <label class="switch"><input type="checkbox" id="courses-open"><span>Cursos visibles en la página</span></label>
+          <p class="muted small">Actívalo cuando abras inscripciones y desactívalo al terminar: la sección desaparece para las clientas.</p>
+          <div class="field"><label for="ci-title">Título del curso</label><input id="ci-title" maxlength="100"></div>
+          <div class="field"><label for="ci-desc">Descripción (fechas, cupo, inversión…)</label><textarea id="ci-desc" rows="4" maxlength="400"></textarea></div>
+          <p id="courses-msg" class="msg" role="status"></p>
+          <button class="btn" id="save-courses">Guardar</button>
+        </div>
+        <h2>Inscritas</h2><div id="enrollments" class="list"></div>
+      </section>
+
+      <section id="tab-horarios" class="pane" hidden>
+        <div class="card form">
+          <h3>Horario semanal</h3>
+          <div id="schedule"></div>
+          <p id="schedule-msg" class="msg" role="status"></p>
+          <button class="btn" id="save-schedule">Guardar horario</button>
+        </div>
+        <div class="card form">
+          <h3>Días bloqueados (vacaciones, evento, descanso)</h3>
+          <div class="row"><input type="date" id="block-day"><input id="block-reason" maxlength="100" placeholder="Motivo (opcional)"><button class="btn" id="add-block">Bloquear</button></div>
+          <div id="blocked" class="list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

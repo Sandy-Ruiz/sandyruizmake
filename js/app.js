@@ -7,7 +7,7 @@
     service: null, day: null, start: null,
     view: null, today: SR.cancunNow().date
   };
-  var MAX_DAYS = 180;
+  var MAX_DAYS = 1825;
   var MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
   $("footer-wa").href = "https://wa.me/" + SR.digits(SR.C.WHATSAPP);
@@ -127,6 +127,7 @@
     var now = SR.cancunNow(), out = [];
     var busy = state.busy.filter(function (b) { return b.day === iso; })
       .map(function (b) { return [SR.toMin(b.start_time), SR.toMin(b.end_time)]; });
+        if (busy.length) return [];
     for (var t = open; t + dur <= close; t += 30) {
       if (iso === now.date && t < now.minutes + 120) continue;
       var clash = busy.some(function (b) { return t < b[1] && t + dur > b[0]; });

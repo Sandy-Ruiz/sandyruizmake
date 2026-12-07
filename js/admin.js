@@ -43,10 +43,14 @@
   });
 
   // ---------- Citas ----------
-  function bookingItem(b) {
+  function bookingItem(b, others) {
     var when = SR.fmtDate(b.day) + " · " + SR.fmtTime(b.start_time.slice(0, 5));
     var svc = (b.services && b.services.name) || "Servicio";
     var wa = SR.waLink(b.client_phone, "Hola " + b.client_name + ", soy Sandy. Te confirmo tu cita de " + svc + " el " + SR.fmtDate(b.day) + " a las " + SR.fmtTime(b.start_time.slice(0, 5)) + ". ¡Te espero!");
+    var waOther = SR.waLink(b.client_phone, "Hola " + b.client_name + ", soy Sandy. Recibí tu solicitud de " + svc + " para el " + SR.fmtDate(b.day) + " a las " + SR.fmtTime(b.start_time.slice(0, 5)) + ", pero a esa hora no alcanzo a llegar por otra cita. ¿Te funcionaría otra hora u otro día? Te propongo: ");
+    others = others || [];
+    var warn = others.length ? el("div", { class: "meta warn" }, "⚠️ Ese día también tienes: " +
+      others.map(function (o) { return SR.fmtTime(o.start_time.slice(0, 5)) + "–" + SR.fmtTime(o.end_time.slice(0, 5)) + " (" + (o.status === "confirmed" ? "confirmada" : "por confirmar") + ")"; }).join(", ")) : null;
     var actions = [];
     if (b.status === "pending") {
       actions.push(el("button", { class: "btn ok", onclick: function () { setStatus(b.id, "confirmed"); } }, "Confirmar"));
@@ -54,11 +58,27 @@
     } else {
       actions.push(el("button", { class: "btn danger", onclick: function () { if (confirm("¿Cancelar esta cita?")) setStatus(b.id, "cancelled"); } }, "Cancelar"));
     }
-    actions.push(el("a", { class: "btn ghost", href: wa, target: "_blank", rel: "noopener" }, "WhatsApp"));
+    actions.push(el("a", { class: "btn ghost", href: wa, target: "_blank", rel: "noopener" }, b.status === "pending" ? "WhatsApp: confirmar" : "WhatsApp"));
+    if (b.status === "pending") actions.push(el("a", { class: "btn ghost", href: waOther, target: "_blank", rel: "noopener" }, "WhatsApp: proponer otra hora"));
+    var people = Array.isArray(b.people) ? b.people : [];
+    var mk = people.filter(function (x) { return x.service !== "Solo peinado"; }).length;
+    var hr = people.filter(function (x) { return x.service !== "Solo maquillaje"; }).length;
+    var peopleBox = people.length ? el("div", { class: "people-list" },
+      el("div", { class: "people-total" }, "A atender: " + people.length + (people.length === 1 ? " persona" : " personas") +
+        " · " + mk + " maquillaje" + (mk === 1 ? "" : "s") + " · " + hr + " peinado" + (hr === 1 ? "" : "s")),
+      people.map(function (x) {
+        return el("div", { class: "pp" },
+          el("div", {}, el("b", {}, x.name || "—"), (x.age ? " · " + x.age + " años" : "") + (x.role ? " · " + x.role : "")),
+          el("div", {}, (x.service || "") + (x.skin ? " · Piel: " + x.skin : "")),
+          el("div", {}, "Cabello: " + (x.hair || "—") + (x.hair_note ? " (" + x.hair_note + ")" : "")),
+          x.allergy ? el("div", { class: "alert" }, "⚠️ Alergia: " + (x.allergy_note || "sí, preguntar")) : el("div", {}, "Sin alergias"));
+      })) : null;
     return el("article", { class: "item" },
       el("div", { class: "top" }, el("strong", {}, b.client_name), el("span", { class: "when" }, when)),
       el("div", {}, svc),
-      el("div", { class: "meta" }, "Tel: " + b.client_phone + (b.client_email ? " · " + b.client_email : "")),
+      warn,
+      peopleBox,
+      el("div", { class: "meta" }, "Agendó: " + b.client_name + " · Tel: " + b.client_phone + (b.client_email ? " · " + b.client_email : "")),
       b.notes ? el("div", { class: "meta" }, "Notas: " + b.notes) : null,
       el("div", { class: "actions" }, actions));
   }
@@ -72,8 +92,9 @@
     var conf = r.data.filter(function (b) { return b.status === "confirmed"; });
     if (!pend.length) p.append(el("p", { class: "muted" }, "Sin citas por confirmar."));
     if (!conf.length) c.append(el("p", { class: "muted" }, "Sin citas confirmadas próximas."));
-    pend.forEach(function (b) { p.append(bookingItem(b)); });
-    conf.forEach(function (b) { c.append(bookingItem(b)); });
+    var othersOf = function (b) { return r.data.filter(function (o) { return o.day === b.day && o.id !== b.id; }); };
+    pend.forEach(function (b) { p.append(bookingItem(b, othersOf(b))); });
+    conf.forEach(function (b) { c.append(bookingItem(b, othersOf(b))); });
   }
   async function setStatus(id, status) {
     var r = await sb.from("bookings").update({ status: status }).eq("id", id);

@@ -69,8 +69,8 @@ em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
 .booking{max-width:680px;margin:0 auto}
 .form .field{margin-bottom:1.2rem}
 label{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:400}
-input,textarea{width:100%;font:300 1rem var(--sans);color:var(--ink);background:var(--ivory);border:1px solid var(--line);padding:.85rem 1rem;border-radius:0;transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+input,textarea,select{width:100%;font:300 1rem var(--sans);color:var(--ink);background:var(--ivory);border:1px solid var(--line);padding:.85rem 1rem;border-radius:0;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);background:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{min-height:1.4rem;font-size:.9rem;color:var(--muted);margin:.4rem 0 1rem}
 .msg.err{color:#a3342f}.msg.ok{color:#3d7a4f}
@@ -172,3 +172,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff
   .section.course .course-gallery{grid-template-columns:1fr}
   .course-gallery img{aspect-ratio:4/3}
 }
+
+/* Personas a atender */
+.form-sub{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:1.8rem 0 .3rem}
+.form-sub:first-of-type{margin-top:.6rem}
+.person{min-width:0;border:1px solid var(--line);background:#fffdfa;padding:1.2rem 1.2rem .2rem;margin:1rem 0;position:relative}
+.person-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+.person-head strong{font-family:var(--serif);font-size:1.15rem;font-weight:500}
+.person-remove{background:none;border:0;color:#a3342f;font:400 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:.3rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.people-count{font-size:.88rem;color:var(--gold);margin:.6rem 0 0;letter-spacing:.04em}
+#day-note{margin-top:.4rem}
+/* Panel: personas */
+.people-list{display:grid;gap:.5rem;margin:.2rem 0}
+.pp{border-left:3px solid var(--gold);background:var(--ivory);padding:.6rem .9rem;font-size:.92rem;display:grid;gap:.15rem}
+.pp b{font-family:var(--serif);font-size:1.08rem;font-weight:500}
+.pp .alert{color:#a3342f;font-weight:500}
+.meta.warn{color:#8a5a00}
+.people-total{font-size:.85rem;color:var(--gold);letter-spacing:.04em}

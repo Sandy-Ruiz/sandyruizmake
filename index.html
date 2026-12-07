@@ -178,10 +178,20 @@
 
         <form id="booking-form" class="step form" hidden novalidate>
           <p id="summary" class="summary"></p>
-          <div class="field"><label for="b-name">Nombre completo</label><input id="b-name" maxlength="80" autocomplete="name" required></div>
-          <div class="field"><label for="b-phone">Teléfono / WhatsApp</label><input id="b-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></div>
+          <h4 class="form-sub">1 · Tus datos de contacto</h4>
+          <p class="muted small">De quien agenda la cita (por ejemplo, la mamá de la quinceañera).</p>
+          <div class="field"><label for="b-name">Tu nombre completo</label><input id="b-name" maxlength="80" autocomplete="name" required></div>
+          <div class="field"><label for="b-phone">Tu teléfono / WhatsApp</label><input id="b-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></div>
           <div class="field"><label for="b-email">Correo (opcional)</label><input id="b-email" type="email" maxlength="120" autocomplete="email"></div>
-          <div class="field"><label for="b-notes">Detalles (opcional)</label><textarea id="b-notes" maxlength="500" rows="3" placeholder="Lugar del evento, número de personas, inspiración…"></textarea></div>
+
+          <h4 class="form-sub">2 · ¿A quién voy a atender?</h4>
+          <p class="muted small">Agrega a cada persona que voy a maquillar o peinar. Si la cita es para ti, pon tus datos; si es para tu hija u otra persona, pon los de ella.</p>
+          <div id="people"></div>
+          <button type="button" class="btn ghost small-btn" id="add-person">+ Agregar otra persona</button>
+          <p id="people-count" class="people-count"></p>
+
+          <h4 class="form-sub">3 · Detalles del evento</h4>
+          <div class="field"><label for="b-notes">Detalles (opcional)</label><textarea id="b-notes" maxlength="500" rows="3" placeholder="Tipo de evento, lugar, hora a la que deben estar listas, inspiración…"></textarea></div>
           <div class="hp" aria-hidden="true"><label for="b-web">No llenar</label><input id="b-web" tabindex="-1" autocomplete="off"></div>
           <p id="booking-msg" class="msg" role="status"></p>
           <div class="row">

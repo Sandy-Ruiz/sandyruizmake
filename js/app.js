@@ -127,8 +127,7 @@
     var now = SR.cancunNow(), out = [];
     var busy = state.busy.filter(function (b) { return b.day === iso; })
       .map(function (b) { return [SR.toMin(b.start_time), SR.toMin(b.end_time)]; });
-        if (busy.length) return [];
-    for (var t = open; t + dur <= close; t += 30) {
+    for (var t = open; t <= close; t += 30) {
       if (iso === now.date && t < now.minutes + 120) continue;
       var clash = busy.some(function (b) { return t < b[1] && t + dur > b[0]; });
       if (!clash) out.push(t);
@@ -139,6 +138,11 @@
     state.day = iso;
     $("slots-title").textContent = "Horarios disponibles · " + SR.fmtDate(iso);
     var box = $("slots"); SR.clear(box);
+    var oldNote = $("day-note"); if (oldNote) oldNote.remove();
+    if (state.busy.some(function (b) { return b.day === iso; })) {
+      box.parentNode.insertBefore(el("p", { id: "day-note", class: "muted small" },
+        "Ese día ya tengo una cita apartada. Puedes enviar tu solicitud: si me da tiempo de trasladarme te confirmo por WhatsApp, y si no, agendamos otro día u otra hora."), box);
+    }
     slotsFor(iso).forEach(function (t) {
       box.append(el("button", { type: "button", class: "slot", onclick: function () { chooseSlot(t); } }, SR.fmtTime(SR.fromMin(t))));
     });
@@ -153,6 +157,92 @@
   }
   $("back-btn").addEventListener("click", function () { chooseDay(state.day); });
 
+  // ---------- Personas a atender ----------
+  var OPTS = {
+    role: ["Yo misma", "Mi hija", "Novia", "Quinceañera", "Mamá", "Madrina", "Dama / invitada", "Otra"],
+    service: ["Maquillaje y peinado", "Solo maquillaje", "Solo peinado"],
+    skin: ["Grasa", "Seca", "Mixta", "Normal", "Sensible", "No sé"],
+    hair: ["Sano / normal", "Maltratado o reseco", "Con tratamiento (keratina, alaciado, botox…)", "Teñido o decolorado", "Con extensiones", "Corto", "No aplica (solo maquillaje)"]
+  };
+  var MAX_PEOPLE = 10, personSeq = 0;
+  function selectField(id, label, list, required) {
+    var sel = el("select", { id: id, required: required },
+      el("option", { value: "" }, "Elige una opción"),
+      list.map(function (o) { return el("option", { value: o }, o); }));
+    return el("div", { class: "field" }, el("label", { for: id }, label), sel);
+  }
+  function addPerson() {
+    var box = $("people");
+    if (box.children.length >= MAX_PEOPLE) return;
+    var n = ++personSeq, id = function (k) { return "p" + n + "-" + k; };
+    var allergyNote = el("div", { class: "field", hidden: true },
+      el("label", { for: id("allergy_note") }, "¿A qué es alérgica?"),
+      el("input", { id: id("allergy_note"), maxlength: "150", placeholder: "Ej.: látex, fragancias, cierto maquillaje…" }));
+    var allergy = selectField(id("allergy"), "¿Tiene alergias o piel sensible a algún producto?", ["No", "Sí"], true);
+    allergy.querySelector("select").addEventListener("change", function (e) {
+      allergyNote.hidden = e.target.value !== "Sí";
+    });
+    var card = el("fieldset", { class: "person", "data-n": n },
+      el("div", { class: "person-head" },
+        el("strong", { class: "person-title" }, "Persona"),
+        el("button", { type: "button", class: "person-remove", onclick: function () { card.remove(); renumber(); } }, "Quitar")),
+      el("div", { class: "field" }, el("label", { for: id("name") }, "Nombre de la persona a atender"),
+        el("input", { id: id("name"), maxlength: "80", required: true })),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", { for: id("age") }, "Edad"),
+          el("input", { id: id("age"), type: "number", min: "1", max: "110", inputmode: "numeric", required: true })),
+        selectField(id("role"), "¿Quién es?", OPTS.role, true)),
+      el("div", { class: "grid2" },
+        selectField(id("service"), "Servicio", OPTS.service, true),
+        selectField(id("skin"), "Tipo de piel", OPTS.skin, true)),
+      selectField(id("hair"), "¿Cómo está su cabello?", OPTS.hair, true),
+      el("div", { class: "field" }, el("label", { for: id("hair_note") }, "Detalle del cabello (opcional)"),
+        el("input", { id: id("hair_note"), maxlength: "150", placeholder: "Ej.: keratina hace 2 semanas, cabello largo y grueso…" })),
+      allergy, allergyNote);
+    card.addEventListener("change", updateCount);
+    box.append(card);
+    renumber();
+  }
+  function renumber() {
+    var cards = $("people").children;
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].querySelector(".person-title").textContent = "Persona " + (i + 1);
+      cards[i].querySelector(".person-remove").hidden = cards.length === 1;
+    }
+    $("add-person").hidden = cards.length >= MAX_PEOPLE;
+    updateCount();
+  }
+  function readPeople() {
+    return Array.prototype.map.call($("people").children, function (c) {
+      var v = function (k) { var f = c.querySelector("#p" + c.dataset.n + "-" + k); return f ? f.value.trim() : ""; };
+      return { name: v("name"), age: v("age"), role: v("role"), service: v("service"), skin: v("skin"),
+        hair: v("hair"), hair_note: v("hair_note"), allergy: v("allergy") === "Sí", allergy_answer: v("allergy"),
+        allergy_note: v("allergy") === "Sí" ? v("allergy_note") : "" };
+    });
+  }
+  function countText(list) {
+    var mk = list.filter(function (p) { return p.service !== "Solo peinado" && p.service; }).length;
+    var hr = list.filter(function (p) { return p.service !== "Solo maquillaje" && p.service; }).length;
+    return list.length + (list.length === 1 ? " persona" : " personas") + " · " + mk + " maquillaje" + (mk === 1 ? "" : "s") + " · " + hr + " peinado" + (hr === 1 ? "" : "s");
+  }
+  function updateCount() { $("people-count").textContent = "Total: " + countText(readPeople()); }
+  function checkPeople(list) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], who = "Persona " + (i + 1) + ": ";
+      if (p.name.length < 2) return who + "escribe su nombre.";
+      if (!/^[0-9]{1,3}$/.test(p.age) || +p.age < 1 || +p.age > 110) return who + "escribe su edad.";
+      if (!p.role) return who + "elige quién es.";
+      if (!p.service) return who + "elige el servicio.";
+      if (!p.skin) return who + "elige su tipo de piel.";
+      if (!p.hair) return who + "elige cómo está su cabello.";
+      if (!p.allergy_answer) return who + "indica si tiene alergias.";
+      if (p.allergy && p.allergy_note.length < 2) return who + "escribe a qué es alérgica.";
+    }
+    return "";
+  }
+  $("add-person").addEventListener("click", addPerson);
+  addPerson();
+
   // ---------- Enviar reserva ----------
   $("booking-form").addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -161,11 +251,18 @@
     msg.className = "msg";
     if (name.length < 2) { msg.textContent = "Escribe tu nombre completo."; return; }
     if (!/^[0-9+() -]{8,20}$/.test(phone)) { msg.textContent = "Revisa tu teléfono (solo números)."; return; }
+    var people = readPeople(), problem = checkPeople(people);
+    if (problem) { msg.className = "msg err"; msg.textContent = problem; return; }
     btn.disabled = true; msg.textContent = "Enviando…";
     var res = await sb.rpc("create_booking", {
       p_service: state.service.id, p_day: state.day, p_start: state.start,
       p_name: name, p_phone: phone, p_email: $("b-email").value.trim(),
-      p_notes: $("b-notes").value.trim(), p_hp: $("b-web").value
+      p_notes: $("b-notes").value.trim(),
+      p_people: people.map(function (p) {
+        return { name: p.name, age: Number(p.age), role: p.role, service: p.service, skin: p.skin,
+          hair: p.hair, hair_note: p.hair_note, allergy: p.allergy, allergy_note: p.allergy_note };
+      }),
+      p_hp: $("b-web").value
     });
     btn.disabled = false;
     if (res.error) {
@@ -177,7 +274,8 @@
       return;
     }
     $("booking-form").reset();
-    var summary = state.service.name + " el " + SR.fmtDate(state.day) + " a las " + SR.fmtTime(state.start);
+    SR.clear($("people")); addPerson();
+    var summary = state.service.name + " el " + SR.fmtDate(state.day) + " a las " + SR.fmtTime(state.start) + " (" + countText(people) + ")";
     $("done-text").textContent = "Tu cita (" + summary + ") quedó por confirmar. Sandy revisará tu información y te confirmará por WhatsApp.";
     $("done-wa").href = SR.waLink(SR.C.WHATSAPP, "Hola Sandy, soy " + name + ". Acabo de solicitar mi cita: " + summary + ".");
     goStep(5);

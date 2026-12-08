@@ -38,8 +38,23 @@
       </div>
 
       <section id="tab-citas" class="pane">
-        <h2>Por confirmar</h2><div id="pending" class="list"></div>
-        <h2>Próximas confirmadas</h2><div id="confirmed" class="list"></div>
+        <div id="soon" class="soon" hidden></div>
+
+        <div class="card admin-cal">
+          <div class="cal-head"><button class="icon" id="acal-prev" aria-label="Mes anterior">‹</button><span id="acal-title"></span><button class="icon" id="acal-next" aria-label="Mes siguiente">›</button></div>
+          <div class="cal-grid" id="acal"></div>
+          <p class="legend"><span class="dot dp"></span> Por confirmar <span class="dot dc"></span> Confirmada <span class="dot dx"></span> Choque de horario <span class="dot dd"></span> Realizada</p>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="pending">Por confirmar <b id="n-pending"></b></button>
+          <button class="chip" data-f="todo">Por realizar <b id="n-todo"></b></button>
+          <button class="chip" data-f="clash">⚠️ Choques <b id="n-clash"></b></button>
+          <button class="chip" data-f="done">Realizadas <b id="n-done"></b></button>
+          <button class="chip" data-f="all">Todas</button>
+        </div>
+        <p id="day-filter" class="day-filter" hidden><span id="day-filter-text"></span> <button class="link-btn" id="day-filter-clear">Ver todos los días ✕</button></p>
+        <div id="blist" class="list"></div>
       </section>
 
       <section id="tab-cursos" class="pane" hidden>

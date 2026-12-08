@@ -257,7 +257,7 @@
     var res = await sb.rpc("create_booking", {
       p_service: state.service.id, p_day: state.day, p_start: state.start,
       p_name: name, p_phone: phone, p_email: $("b-email").value.trim(),
-      p_notes: $("b-notes").value.trim(),
+      p_notes: (($("b-place").value.trim() ? "📍 Lugar: " + $("b-place").value.trim().replace(/\s+/g, " ") + "\n" : "") + $("b-notes").value.trim()).slice(0, 500),
       p_people: people.map(function (p) {
         return { name: p.name, age: Number(p.age), role: p.role, service: p.service, skin: p.skin,
           hair: p.hair, hair_note: p.hair_note, allergy: p.allergy, allergy_note: p.allergy_note };
